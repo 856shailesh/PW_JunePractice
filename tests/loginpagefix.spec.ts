@@ -1,4 +1,5 @@
 import { test, expect } from "../src/fixtures/pagefixtures";
+import { CsvHelper } from "../src/utils/CSVhelper";
 
 test.beforeEach(async ({ loginPage  }) => {
     await loginPage.goToLoginPage();
@@ -15,7 +16,24 @@ test('forget password link exist test', async ({loginPage}) => {
 })
 
 test('user is able to login to app test', async ({loginPage, homePage}) => {
-    await loginPage.doLogin('856shaileshkumar@gmail.com', 'IloveIndia');
+    await loginPage.doLogin(process.env.USERNAME!, process.env.PASSWORD!);
     expect.soft(await homePage.isLogoutLinkExist()).toBeTruthy();
-    expect.soft(await homePage.getHomePageTitle()).toBe('My Accountt');
+    expect.soft(await homePage.getHomePageTitle()).toBe('My Account');
 })
+
+//DD1 : Sequential mode - only 1 Test running
+test('login to app using wrong credentails using DDT', async ({ loginPage, testData }) => {
+    for (let row of testData) {
+        await loginPage.doLogin(row.username, row.password);
+        expect(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
+    }
+});
+
+//DD2 : w/o fixture , parallel mode . read data directly from loop
+let testData = CsvHelper.readCsv('src/data/loginData.csv');
+for (let row of testData) {
+    test(`invalid login test ${row.username} - ${row.password}`, async ({ loginPage }) => {
+        await loginPage.doLogin(row.username, row.password);
+        expect(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
+    })
+}

@@ -1,11 +1,13 @@
 import { test as baseTest } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
+import { CsvHelper } from '../utils/CSVhelper';
 
 //define types for page fixtures
 type pageFixtures = {
     loginPage: LoginPage;
     homePage: HomePage;
+    testData: Record<string, string>[]
 }
 
 //extend playwright base test:
@@ -19,6 +21,11 @@ export let test = baseTest.extend<pageFixtures>({
         let homePage = new HomePage(page);
         await use(homePage);
     },
+
+    testData: async ({ }, use) => {
+        let testData = CsvHelper.readCsv('src/data/loginData.csv');
+        await use(testData);
+    }
 });
 
 export { expect } from '@playwright/test';

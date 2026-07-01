@@ -1,0 +1,17 @@
+Framework
+
+1. Page classes : login page , home page 
+    private locators , constructor & actions
+
+2. Test classes : LoginPageTest.spec.ts , HomePageTest.spec.ts 
+    object of Page class , Before method ,  Use Fixtures , AAA (Arrange , Act , Assert )
+
+3. BasePage : Common Actions, Available in all page layer : click , fill()
+4. Fixtures : DeStructuring of Page , Test Data , Custom Fixtures
+5. Test Data : Json , Excel , CSV (commonly used)
+7. Playwright config ts : screenshot , retry , browser , html reprot , allure report 
+8. Environment : QA , dev , Prod
+9. Utility : helper , CSV util , Camel case util
+
+NodeJS project 
+package.json 

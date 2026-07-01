@@ -1,4 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
+import dotenv from "dotenv";
+
+//ENV=qa npx playwright test
+const ENV = process.env.ENV || "qa";
+console.log('running test on Env : ', ENV);
+dotenv.config({ path: `config/.env.${ENV}` });
 
 export default defineConfig({
   testDir: './tests',
@@ -21,7 +27,7 @@ export default defineConfig({
   ],
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
-    baseURL: 'https://naveenautomationlabs.com',
+    baseURL: process.env.BASE_URL,
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'on-first-retry',

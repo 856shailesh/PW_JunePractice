@@ -7,6 +7,7 @@ export class LoginPage extends BasePage {
     private readonly password: Locator;
     private readonly loginBtn: Locator;
     private readonly forgottenPassswrodLink: Locator;
+    private readonly loginErrorMessage: Locator;
 
     //constructor 
     constructor(page: Page) {
@@ -15,6 +16,7 @@ export class LoginPage extends BasePage {
         this.password = page.getByRole('textbox', { name: 'Password' })
         this.loginBtn = page.getByRole('button', { name: 'Login' });
         this.forgottenPassswrodLink = page.getByRole('link', { name: 'Forgotten Password' }).first();
+        this.loginErrorMessage = page.locator('.alert.alert-danger.alert-dismissible')
     };
 
     //public page actions : behaviour
@@ -38,7 +40,7 @@ export class LoginPage extends BasePage {
     }
 
     async isInvalidLoginErrorDisplayed(): Promise<Boolean> {
-        return await this.forgottenPassswrodLink.isVisible();
+        return await this.loginErrorMessage.isVisible();
     }
 
 }
