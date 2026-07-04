@@ -2,11 +2,17 @@ import { test as baseTest } from '@playwright/test';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
 import { CsvHelper } from '../utils/CSVhelper';
+import { SearchResultsPage } from '../pages/SearchResultsPage';
+import { ProductInfoPage } from '../pages/ProductInfoPage';
+import { BasePage } from '../pages/BasePage';
 
 //define types for page fixtures
 type pageFixtures = {
-    loginPage: LoginPage;
-    homePage: HomePage;
+    loginPage: LoginPage,
+    homePage: HomePage,
+    searchResultsPage: SearchResultsPage,
+    productInfoPage: ProductInfoPage,
+    basePage: BasePage,
     testData: Record<string, string>[]
 }
 
@@ -20,6 +26,21 @@ export let test = baseTest.extend<pageFixtures>({
     homePage: async ({ page }, use) => {
         let homePage = new HomePage(page);
         await use(homePage);
+    },
+
+    searchResultsPage: async ({ page }, use) => {
+        let searchResultsPage = new SearchResultsPage(page);
+        await use(searchResultsPage);
+    },
+
+    productInfoPage: async ({ page }, use) => {
+        let productInfoPage = new ProductInfoPage(page);
+        await use(productInfoPage);
+    },
+
+    basePage: async ({ page }, use) => {
+        let basePage = new BasePage(page);
+        await use(basePage);
     },
 
     testData: async ({ }, use) => {
